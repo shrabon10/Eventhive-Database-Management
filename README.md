@@ -188,14 +188,6 @@ the event's current ticket price.
 Run the queries against the sample data and compare the output column
 names, values, and row order with the assignment's expected results.
 
-## Project Files
-
--   `README.md` --- project overview, database design, relationships,
-    and query explanations.
--   `queries.sql` --- the four required PostgreSQL queries.
--   `sample_data.sql` --- optional sample records for local testing, if
-    included in the submission.
-
 ## Viva Video
 
 **Video submission link:** *To be added after recording.*
