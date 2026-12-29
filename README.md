@@ -99,33 +99,21 @@ event-price changes do not alter existing booking totals.
 
 ## Table Relationships
 
-  -------------------------------------------------------------------------
-  Relationship                 Forward              Reverse Meaning
-  --------------- -------------------- -------------------- ---------------
-  User organizes                   1:N                  N:1 One organizer
-  events                                                    can create zero
-                                                            or more events.
-                                                            Each event has
-                                                            one organizer.
+| Relationship | Forward | Reverse | Meaning |
+|---|:---:|:---:|---|
+| User organizes events | 1:N | N:1 | One organizer can create zero or more events. Each event has one organizer. |
+| User makes bookings | 1:N | N:1 | One user can make zero or more bookings. Each booking belongs to one user. |
+| Event receives bookings | 1:N | N:1 | One event can receive zero or more bookings. Each booking is for one event. |
 
-  User makes                       1:N                  N:1 One user can
-  bookings                                                  make zero or
-                                                            more bookings.
-                                                            Each booking
-                                                            belongs to one
-                                                            user.
+### Attendance Relationship (M:N)
 
-  Event receives                   1:N                  N:1 One event can
-  bookings                                                  receive zero or
-                                                            more bookings.
-                                                            Each booking is
-                                                            for one event.
-  -------------------------------------------------------------------------
+Attendance is a many-to-many relationship between Users and Events.
 
-**Attendance is M:N:** a user can attend multiple events, and an event
-can have multiple attendees. The `bookings` table implements this
-relationship through `attendee_id` and `event_id`. The
-organizer-to-event relationship is separate.
+| Entity | Relationship | Entity | Implemented Through |
+|---|:---:|---|---|
+| Users | M:N | Events | Bookings table (`attendee_id`, `event_id`) |
+
+A user can book multiple events, and an event can have multiple attendees. The `bookings` table implements this many-to-many relationship. The organizer-to-event relationship is separate.
 
 ## Entity Relationship Diagram (ERD)
 
